@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e8">
+  <meta name="description" content="The Property Edit helps UK property businesses strengthen their online presence through property marketing, social media and enquiry support.">
+  <title>The Property Edit | Property Marketing, Reimagined</title>
+  <style>
+    :root{
+      --paper:#f5f1ea; --cream:#fbf9f5; --sand:#e8dfd2; --taupe:#b5a38e;
+      --brown:#59483b; --ink:#302820; --muted:#776d63; --line:#ded5c9;
+      --white:#fff; --serif:Georgia,'Times New Roman',serif;
+      --sans:Arial,Helvetica,sans-serif; --shadow:0 18px 55px rgba(62,48,35,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.65}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9b7654;outline-offset:3px}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topline{background:var(--brown);color:#f8f3ec;text-align:center;padding:8px 15px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:10;background:rgba(251,249,245,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-family:var(--serif);font-size:23px;letter-spacing:.11em;text-decoration:none;white-space:nowrap}
+    .brand small{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.28em;text-align:center;margin-top:-2px}
+    .navlinks{display:flex;gap:25px;align-items:center}
+    .navlinks a{text-decoration:none;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .navlinks a:hover{color:var(--brown)}
+    .menu{display:none;border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--brown);background:var(--brown);color:white;padding:14px 21px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;transition:.2s;cursor:pointer}
+    .btn:hover{background:#3f3229}
+    .btn.light{background:transparent;color:var(--brown)}
+    .btn.light:hover{background:var(--sand)}
+    .hero{padding:84px 0 78px;background:linear-gradient(115deg,#f5f0e8 0%,#f9f6f0 58%,#e9dfd2 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:55px}
+    .eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+    h1,h2,h3{font-weight:400}
+    h1{font-family:var(--serif);font-size:clamp(48px,6.3vw,78px);line-height:1.04;letter-spacing:-.035em;margin:0 0 24px;max-width:680px}
+    h1 em{font-weight:400;color:#9a826c}
+    .lead{font-size:16px;color:var(--muted);max-width:510px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-note{margin-top:34px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .hero-art{min-height:490px;position:relative;display:grid;place-items:center}
+    .arch{width:min(100%,440px);height:475px;border-radius:230px 230px 8px 8px;background:linear-gradient(145deg,#c9b8a3,#8f7964);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .arch:before{content:"";position:absolute;inset:28px 28px 0;border:1px solid rgba(255,255,255,.45);border-bottom:0;border-radius:210px 210px 0 0}
+    .arch:after{content:"";position:absolute;left:13%;right:13%;bottom:0;height:68%;background:linear-gradient(90deg,rgba(55,43,32,.18),transparent 45%),linear-gradient(0deg,#554538,#c6b39e 70%);clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%)}
+    .art-label{position:absolute;z-index:2;bottom:34px;left:50%;transform:translateX(-50%);width:72%;text-align:center;color:#fff;border-top:1px solid rgba(255,255,255,.65);padding-top:16px;font-family:var(--serif);font-size:25px;letter-spacing:.08em}
+    .stamp{position:absolute;z-index:3;top:35px;right:-5px;background:var(--cream);border:1px solid var(--line);width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);transform:rotate(9deg)}
+    section{padding:88px 0}
+    .section-head{max-width:680px;margin-bottom:42px}
+    .section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+    h2{font-family:var(--serif);font-size:clamp(36px,4.2vw,53px);line-height:1.12;margin:0 0 17px;letter-spacing:-.025em}
+    .section-head p,.muted{color:var(--muted)}
+    .intro{background:var(--cream)}
+    .intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:start}
+    .intro-mark{font-family:var(--serif);font-size:clamp(42px,5vw,65px);line-height:1.05;color:#a58f78}
+    .intro-copy{font-size:17px;color:var(--muted);max-width:680px}
+    .intro-copy strong{color:var(--ink);font-weight:500}
+    .services{background:#eee7dd}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--cream);padding:29px 27px;border:1px solid #e2d9cd;min-height:235px}
+    .number{font-family:var(--serif);font-size:17px;color:#a28c75}
+    .card h3{font-family:var(--serif);font-size:25px;margin:22px 0 10px}
+    .card p{color:var(--muted);font-size:13px;margin:0}
+    .audience{background:var(--cream)}
+    .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .audience-list{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border-top:1px solid var(--line)}
+    .audience-list div{padding:18px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:19px}
+    .audience-note{background:var(--paper);padding:35px;border-left:2px solid var(--taupe);color:var(--muted)}
+    .pricing{background:#eee7dd}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+    .price-card{background:var(--cream);border:1px solid #ddd2c4;padding:30px 27px;display:flex;flex-direction:column}
+    .price-card.featured{background:var(--brown);color:#fff;border-color:var(--brown);transform:translateY(-9px)}
+    .price-card .tier{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+    .featured .tier,.featured .price-desc,.featured li{color:#e5dacf}
+    .price{font-family:var(--serif);font-size:45px;margin:14px 0 0}
+    .price span{font-family:var(--sans);font-size:12px;color:var(--muted)}
+    .featured .price span{color:#e5dacf}
+    .price-desc{font-size:13px;color:var(--muted);min-height:48px}
+    .price-card ul{padding-left:18px;margin:20px 0 28px;flex:1}
+    .price-card li{font-size:13px;color:var(--muted);margin:9px 0}
+    .featured .btn{background:#f5f0e8;color:var(--brown);border-color:#f5f0e8}
+    .starter{margin:32px auto 0;max-width:760px;text-align:center;background:var(--cream);padding:22px;border:1px solid #ddd2c4}
+    .starter strong{font-family:var(--serif);font-size:25px;font-weight:400}
+    .process{background:var(--cream)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .step{border-top:1px solid var(--taupe);padding-top:18px}
+    .step b{font-family:var(--serif);font-weight:400;font-size:26px;color:#a28c75}
+    .step h3{font-family:var(--serif);font-size:21px;margin:12px 0 7px}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .about{background:#e9e0d5}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:75px;align-items:center}
+    .about-panel{background:var(--brown);color:#fff;padding:42px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+    .about-panel .monogram{font-family:var(--serif);font-size:80px;line-height:1;color:#d1bda7}
+    .about-panel p{font-family:var(--serif);font-size:24px;line-height:1.3;margin:25px 0 0}
+    .about-copy p{color:#665b51}
+    .faq{background:var(--cream)}
+    details{border-top:1px solid var(--line);padding:19px 0}
+    details:last-child{border-bottom:1px solid var(--line)}
+    summary{cursor:pointer;font-family:var(--serif);font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+    summary:after{content:"+";font-family:var(--sans);color:#9a826c}
+    details[open] summary:after{content:"−"}
+    details p{color:var(--muted);font-size:14px;max-width:780px}
+    .contact{background:var(--brown);color:#fff}
+    .contact .eyebrow,.contact .section-head p{color:#d9cbbd}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+    .contact-links{margin-top:32px;display:grid;gap:12px;color:#eee2d5;font-size:14px}
+    .contact-links a{text-decoration:none}
+    form{background:var(--cream);color:var(--ink);padding:32px;display:grid;gap:15px}
+    label{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;padding:13px 12px;font:inherit;font-size:14px;color:var(--ink);border-radius:0}
+    textarea{min-height:115px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .form-note{font-size:11px;color:var(--muted);margin:0}
+    form .btn{width:100%}
+    footer{background:#302820;color:#e7ddd2;padding:28px 0}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .footer-brand{font-family:var(--serif);letter-spacing:.12em}
+    .footer-small{font-size:10px;color:#c5b7a8}
+    .footer-links{display:flex;gap:18px;font-size:11px}
+    .footer-links a{color:#e7ddd2;text-decoration:none}
+    .legal{background:#f0ebe4;padding:35px 0;color:var(--muted);font-size:11px}
+    .legal h3{font-family:var(--serif);font-size:18px;color:var(--ink);margin:16px 0 4px}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);padding:20px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+      .navlinks.open{display:flex}.menu{display:block}
+      .hero-grid,.intro-grid,.audience-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:38px}
+      .hero{padding:60px 0}.hero-art{min-height:390px}.arch{height:380px;max-width:350px}
+      .cards{grid-template-columns:repeat(2,1fr)}.pricing-grid{grid-template-columns:1fr}
+      .price-card.featured{transform:none}.steps{grid-template-columns:repeat(2,1fr)}
+      section{padding:65px 0}
+    }
+    @media(max-width:560px){
+      .wrap{width:min(100% - 32px,1160px)}.brand{font-size:19px}
+      .cards{grid-template-columns:1fr}.audience-list{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr;gap:20px}
+      .form-row{grid-template-columns:1fr}.hero-art{min-height:330px}.arch{height:320px}
+      .stamp{right:0;top:8px;width:90px;height:90px;font-size:8px}
+      form{padding:22px}.about-panel{padding:30px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topline">Property marketing · Social media · Enquiry support · United Kingdom</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="The Property Edit home">THE PROPERTY EDIT<small>PROPERTY MARKETING</small></a>
+      <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="navlinks" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#process">How it works</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">A considered approach to property marketing</p>
+          <h1>Elevating property.<br><em>Connecting people.</em></h1>
+          <p class="lead">Thoughtful marketing support for property businesses ready to make a stronger impression, build their online presence and connect with more of the right people.</p>
+          <div class="hero-actions"><a class="btn" href="#contact">Discuss your business</a><a class="btn light" href="#services">Explore our services</a></div>
+          <p class="hero-note">Independent property marketing · Working across the UK</p>
+        </div>
+        <div class="hero-art" aria-label="Abstract architectural-inspired neutral artwork">
+          <div class="arch"><div class="art-label">A more considered<br>property presence</div></div>
+          <div class="stamp">The<br>Property<br>Edit · UK</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="about">
+      <div class="wrap intro-grid">
+        <div><p class="eyebrow">The Property Edit</p><div class="intro-mark">Make every<br>impression<br>count.</div></div>
+        <div class="intro-copy">
+          <h2>Marketing with purpose and polish.</h2>
+          <p><strong>The Property Edit is an independent property marketing service founded by Alexandra.</strong> We aim to help property professionals present their business clearly and consistently online, with considered content and practical marketing support.</p>
+          <p>From social media content and property promotion to enquiry support, our approach is built around understanding each client's goals and creating a service that fits.</p>
+          <p>We are at the beginning of our journey and welcome conversations with property businesses looking for thoughtful, reliable marketing support.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">What we can help with</p><h2>Property marketing, thoughtfully handled.</h2><p>Flexible support designed around the way your property business works. The exact scope and deliverables are agreed before any work begins.</p></div>
+        <div class="cards">
+          <article class="card"><span class="number">01</span><h3>Social media management</h3><p>Planning and creating a consistent social presence for your property business across relevant platforms.</p></article>
+          <article class="card"><span class="number">02</span><h3>Property listing graphics</h3><p>Clean, engaging promotional graphics to help present listings and property information online.</p></article>
+          <article class="card"><span class="number">03</span><h3>Video and reels</h3><p>Short-form property content concepts and edits to help showcase spaces and capture attention.</p></article>
+          <article class="card"><span class="number">04</span><h3>Platform marketing</h3><p>Instagram and TikTok content support shaped around your brand, audience and marketing goals.</p></article>
+          <article class="card"><span class="number">05</span><h3>Enquiry generation</h3><p>Marketing activity intended to encourage relevant enquiries from prospective sellers, landlords and clients. No lead volume is guaranteed.</p></article>
+          <article class="card"><span class="number">06</span><h3>Enquiry follow-up support</h3><p>Organising agreed follow-up communications and helping keep potential client conversations moving.</p></article>
+          <article class="card"><span class="number">07</span><h3>Appointment coordination</h3><p>Administrative support to help arrange introductory conversations or appointments where agreed.</p></article>
+          <article class="card"><span class="number">08</span><h3>Marketing updates</h3><p>Clear updates on agreed activity, content and observations so you can understand what has been delivered.</p></article>
+          <article class="card"><span class="number">09</span><h3>Tailored support</h3><p>A conversation about your priorities, followed by a proposed scope that suits your business and budget.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="audience">
+      <div class="wrap audience-grid">
+        <div><p class="eyebrow">Who we work with</p><h2>For people who work in property.</h2><p class="muted">We welcome enquiries from a range of UK property businesses, including independent operators and growing teams.</p></div>
+        <div><div class="audience-list"><div>Estate agents</div><div>Letting agencies</div><div>Property developers</div><div>Landlords</div><div>Property investment businesses</div></div><div class="audience-note">Not sure whether your business is the right fit? Get in touch and tell us what you are looking to achieve.</div></div>
+      </div>
+    </section>
+
+    <section class="pricing" id="packages">
+      <div class="wrap">
+        <div class="section-head center"><p class="eyebrow">Simple starting points</p><h2>Choose the level of support.</h2><p>These are proposed package prices. We'll confirm the exact deliverables, timings and any additional costs in writing before accepting an order.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><div class="tier">01 · Starter</div><div class="price">£250<span> / month</span></div><p class="price-desc">A considered starting point for a business building consistency online.</p><ul><li>Initial goals and brand discussion</li><li>Agreed monthly content plan</li><li>Entry-level social content support</li><li>Basic monthly activity update</li><li>Scope confirmed before work starts</li></ul><a class="btn light" href="#contact">Enquire about Starter</a></article>
+          <article class="price-card featured"><div class="tier">02 · Growth</div><div class="price">£500<span> / month</span></div><p class="price-desc">More regular marketing support for a business looking to grow its presence.</p><ul><li>Everything in Starter, where relevant</li><li>Expanded content planning</li><li>More regular social content support</li><li>Property promotion content</li><li>Agreed enquiry support</li><li>Monthly review and next steps</li></ul><a class="btn" href="#contact">Enquire about Growth</a></article>
+          <article class="price-card"><div class="tier">03 · Premium</div><div class="price">£900<span> / month</span></div><p class="price-desc">A broader support arrangement tailored to your marketing priorities.</p><ul><li>Everything in Growth, where relevant</li><li>Broader content and campaign planning</li><li>More comprehensive property promotion</li><li>Agreed lead and enquiry support</li><li>Follow-up and appointment coordination</li><li>More detailed monthly reporting</li></ul><a class="btn light" href="#contact">Enquire about Premium</a></article>
+        </div>
+        <div class="starter"><p class="eyebrow">A one-off way to get started</p><strong>£75 Starter Session</strong><p class="muted">A one-off introductory service to discuss your goals and agree a small, clearly defined first piece of work. Exact deliverables will be confirmed before payment.</p><a class="btn light" href="#contact">Ask about the £75 option</a></div>
+        <p class="muted" style="text-align:center;font-size:11px;margin-top:22px">Prices are proposed in GBP. No package includes guaranteed leads, sales, lettings or business growth. Any third-party advertising spend, software or production costs must be agreed separately.</p>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">A straightforward process</p><h2>From first conversation to ongoing support.</h2><p>Clear communication at every stage, with the work and expectations agreed before we begin.</p></div>
+        <div class="steps">
+          <div class="step"><b>01</b><h3>Get in touch</h3><p>Tell us about your property business and what you would like help with.</p></div>
+          <div class="step"><b>02</b><h3>Have a conversation</h3><p>We arrange an introductory consultation to understand your priorities and requirements.</p></div>
+          <div class="step"><b>03</b><h3>Agree the plan</h3><p>We outline the proposed package, deliverables, timescales and costs in writing.</p></div>
+          <div class="step"><b>04</b><h3>Begin working together</h3><p>Once everything is agreed, we start the work and provide updates as arranged.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="wrap about-grid">
+        <div class="about-panel"><div class="monogram">PE.</div><p>“A thoughtful approach to making property businesses stand out.”</p></div>
+        <div class="about-copy"><p class="eyebrow">A note from the founder</p><h2>Introducing Alexandra.</h2><p>The Property Edit was created with a simple aim: to make property marketing feel more considered, organised and accessible for businesses that want to improve how they show up online.</p><p>As an independent new business, I believe in clear communication, understanding each client's needs and agreeing realistic expectations from the outset.</p><p>I'd love to hear what you're working on and explore whether The Property Edit could support your next step.</p><a class="btn light" href="#contact">Start a conversation</a></div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <div class="section-head center"><p class="eyebrow">Good to know</p><h2>Frequently asked questions.</h2></div>
+        <div style="max-width:820px;margin:auto">
+          <details><summary>Do you work with businesses across the UK?</summary><p>Yes. The Property Edit is intended to work with property businesses across the United Kingdom. The practical arrangements for each project will be discussed during the initial conversation.</p></details>
+          <details><summary>Do I need to sign up to a monthly package?</summary><p>No. You can ask about the one-off £75 Starter Session or discuss whether a monthly package is suitable. Any work and payment terms will be agreed in writing first.</p></details>
+          <details><summary>Can you guarantee new leads or clients?</summary><p>No. Marketing can help improve visibility and encourage enquiries, but results depend on many factors. We do not guarantee a particular number of leads, instructions, sales or lettings.</p></details>
+          <details><summary>Are advertising costs included?</summary><p>Not automatically. Any paid advertising, third-party software, photography, travel or other external costs must be discussed and approved separately before they are incurred.</p></details>
+          <details><summary>How do we get started?</summary><p>Use the enquiry form below or email us. We'll arrange an introductory conversation and discuss your requirements.</p></details>
+          <details><summary>Is The Property Edit a registered company?</summary><p>The Property Edit is currently presented as a new independent business and is not claiming to be a registered limited company. Business details and contractual information will be confirmed before any paid work begins.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Let's talk property</p><h2>Tell us what you have in mind.</h2>
+          <p class="section-head">Whether you're exploring social media support, promoting your properties or looking for a more consistent marketing approach, we'd be pleased to hear from you.</p>
+          <div class="contact-links">
+            <a href="mailto:alexandraglavan13@yahoo.com">alexandraglavan13@yahoo.com</a>
+            <a href="https://www.instagram.com/thepropertyedit/" target="_blank" rel="noopener noreferrer">Instagram · @thepropertyedit</a>
+            <a href="https://www.tiktok.com/@thepropertyedit" target="_blank" rel="noopener noreferrer">TikTok · @thepropertyedit</a>
+          </div>
+        </div>
+        <form id="enquiryForm">
+          <div class="form-row">
+            <div><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required></div>
+            <div><label for="business">Business name</label><input id="business" name="business" autocomplete="organization"></div>
+          </div>
+          <div class="form-row">
+            <div><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div><label for="type">Business type</label><select id="type" name="type"><option value="">Please select</option><option>Estate agent</option><option>Letting agency</option><option>Property developer</option><option>Landlord</option><option>Property investment business</option><option>Other</option></select></div>
+          </div>
+          <div><label for="interest">What are you interested in?</label><select id="interest" name="interest"><option value="">Please select</option><option>£75 Starter Session</option><option>Starter — £250/month</option><option>Growth — £500/month</option><option>Premium — £900/month</option><option>Custom support / not sure yet</option></select></div>
+          <div><label for="message">Tell us a little about what you need *</label><textarea id="message" name="message" required></textarea></div>
+          <button class="btn" type="submit">Prepare my enquiry</button>
+          <p class="form-note">This form opens a pre-filled email in your email app. It does not submit information to a website database. Please don't include confidential or sensitive information.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="legal" id="policies">
+      <div class="wrap">
+        <p><strong>Important information:</strong> The Property Edit is a new independent business. Service availability, deliverables, payment terms and any applicable legal business details must be confirmed in a written agreement before work begins.</p>
+        <h3>Privacy</h3>
+        <p>This demonstration website does not store enquiry form entries or use analytics or advertising cookies. When you submit the form, your email application opens and you choose whether to send the message to the business email address. Your email provider will then handle the message under its own terms and privacy policy. Before publishing with any hosted form, analytics, mailing list or other tracking service, a complete privacy notice and any required cookie controls must be added.</p>
+        <h3>Terms and service agreements</h3>
+        <p>Package descriptions and prices on this website are indicative offers, not a complete contract. A written agreement should set out the exact work, delivery schedule, revisions, payment dates, cancellation arrangements, ownership and permitted use of content, and any third-party costs. Do not make payment until the scope and terms have been confirmed.</p>
+        <h3>Marketing results</h3>
+        <p>Marketing activity does not guarantee enquiries, leads, instructions, sales, lettings or a particular commercial outcome. Clients remain responsible for the accuracy and legal compliance of information they provide about properties and services.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div><div class="footer-brand">THE PROPERTY EDIT</div><div class="footer-small">Elevating property. Connecting people.</div></div>
+      <div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#contact">Contact</a></div>
+      <div class="footer-small">© <span id="year"></span> The Property Edit</div>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('enquiryForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const subject = encodeURIComponent('Website enquiry — The Property Edit');
+      const body = encodeURIComponent(
+        'Name: ' + (data.get('name') || '') + '\\n' +
+        'Business: ' + (data.get('business') || '') + '\\n' +
+        'Email: ' + (data.get('email') || '') + '\\n' +
+        'Business type: ' + (data.get('type') || '') + '\\n' +
+        'Interested in: ' + (data.get('interest') || '') + '\\n\\n' +
+        'Message:\\n' + (data.get('message') || '')
+      );
+      window.location.href = 'mailto:alexandraglavan13@yahoo.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
